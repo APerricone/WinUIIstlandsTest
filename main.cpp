@@ -4,6 +4,7 @@
 static const wchar_t* className = L"PERRY_WIN32_WINUI";
 
 #include <winrt/windows.ui.xaml.hosting.h>
+
 using namespace winrt;
 using namespace Windows::UI::Xaml;
 using namespace Windows::UI::Xaml::Hosting;
@@ -12,7 +13,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 int CALLBACK WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)
 {
     winrt::init_apartment(apartment_type::single_threaded);
-
+    WindowsXamlManager winxamlmanager = WindowsXamlManager::InitializeForCurrentThread();
     WNDCLASS wc = {};
     wc.style = CS_HREDRAW | CS_VREDRAW;
     wc.lpfnWndProc = (WNDPROC)WndProc;
@@ -49,7 +50,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     {
     case WM_CREATE:
     {
-        WindowsXamlManager winxamlmanager = WindowsXamlManager::InitializeForCurrentThread();
     }
         return 0;
     case WM_KEYDOWN:
