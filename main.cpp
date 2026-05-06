@@ -6,7 +6,6 @@ static const wchar_t* className = L"PERRY_WIN32_WINUI";
 #include <winrt/windows.ui.xaml.hosting.h>
 
 using namespace winrt;
-using namespace Windows::UI::Xaml;
 using namespace Windows::UI::Xaml::Hosting;
 
 static LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
